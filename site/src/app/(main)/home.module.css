@@ -35,8 +35,12 @@
 
 /* ─── Cols 9–12 — text ───────────────────────────── */
 
+/* Capped so the lines stop growing past what four columns give at 1440
+   (432px). Wider screens keep the left edge on the nav's key line and let
+   the extra width fall to the right, instead of stretching the measure. */
 .content {
   grid-column: 9 / 13;
+  max-width: 32rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -59,6 +63,15 @@
 }
 
 /* ─── Mobile ──────���────────────────────────��──────── */
+
+/* The nav links move to column 8 at this width (Nav.module.css) because
+   five links no longer fit in four columns. The text follows them so the
+   two share a key line. */
+@media (max-width: 1055px) {
+  .content {
+    grid-column: 8 / 13;
+  }
+}
 
 @media (max-width: 672px) {
   .hero {

@@ -6,11 +6,13 @@
  * minted from it server-side. Nothing here is exposed to the client — none
  * of these vars carry the NEXT_PUBLIC_ prefix.
  *
- * Both fetches revalidate on the same daily cycle as the page, so a page
- * regeneration mints exactly one token and makes exactly one API call.
+ * The artists fetch revalidates daily; the token fetch every 50 minutes,
+ * inside an access token's one-hour life, so the artists call never
+ * reuses an expired token.
  */
 
 const REVALIDATE = 86400 // one day — top artists move slowly
+const TOKEN_REVALIDATE = 3000 // 50 minutes — Spotify access tokens last 60
 
 export type TopArtist = {
   id: string
@@ -35,7 +37,11 @@ async function getAccessToken(): Promise<string | null> {
       Authorization: 'Basic ' + Buffer.from(`${id}:${secret}`).toString('base64'),
     },
     body: new URLSearchParams({grant_type: 'refresh_token', refresh_token: refresh}),
-    next: {revalidate: REVALIDATE},
+    // Cached for less than a token's one-hour life. Held for a day, the token
+    // went stale while the artists fetch that uses it revalidated on its own
+    // clock — that was the 401 "expired access token". Not no-store: that
+    // would make /studio render on every request instead of statically.
+    next: {revalidate: TOKEN_REVALIDATE},
   })
 
   if (!res.ok) {

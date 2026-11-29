@@ -5,7 +5,7 @@
   /* Color */
   --color-bg:           #F6F6F2;
   --color-text:         #111110;
-  --color-muted:        #72726E;
+  --color-muted:        #6B6B67; /* 4.9:1 on --color-bg; #72726E was 4.46:1, under AA */
   --color-rule:         #DEDED8;
   --color-placeholder:  #3E3C38; /* hero/image placeholder — dark to simulate photograph weight */
   --color-nav-bg:       rgba(246, 246, 242, 0.92); /* UX nav frosted background */
@@ -128,7 +128,7 @@
 [data-theme="ux"]:has([data-surface="light"]) {
   --color-bg:      #F6F6F2;
   --color-text:    #111110;
-  --color-muted:   #72726E;
+  --color-muted:   #6B6B67;
   --color-rule:    #DEDED8;
   --color-nav-bg:  rgba(246, 246, 242, 0.92);
 }

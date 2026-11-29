@@ -61,30 +61,23 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: 100svh auto;
-  gap: 0;
+  gap: 0 var(--col-gap);
   padding: 0 var(--gutter);
 }
 
 /* Starts just under halfway down. A viewport-relative offset rather than a
    spacing token on purpose — this is a compositional position against the
    fold, not an interval between two elements. The space above it is the
-   point: the page opens on air, and the prose arrives into it. */
-/* The padded right edge is a deliberate exception, not an oversight.
+   point: the page opens on air, and the prose arrives into it.
 
-   This block sets gap: 0 so the two image fields butt against each other and
-   the stack bleeds off the right edge — that adjacency is the composition. It
-   also leaves the prose nothing to sit against, so the inset has to come from
-   padding. The grid-native alternative, ending the text at column 4 and
-   letting an empty column separate it, was built and rejected: it cuts the
-   measure by about seventy pixels and the rag goes slack.
-
-   Prose measure wins over a column-aligned right edge here. Everywhere else
-   in this file, the grid wins. */
+   On the same column gaps as every other page grid (crit 2026-11-29), so
+   the prose ends on column 4 and the photographs start on column 5 — the
+   key lines Home uses. The column gap is the prose's separation; no
+   padding-right needed. */
 .aboutText {
   grid-column: 1 / 5;
   grid-row: 1 / 3;
   padding-top: 46svh;
-  padding-right: var(--sp-xxxl);
   padding-bottom: var(--sp-12);
 }
 
@@ -117,10 +110,13 @@
   text-wrap: pretty;
 }
 
-/* Cols 5–8 — single photo, held to the fold */
+/* Cols 5–8 — single photo, held to the fold. It reaches across the column
+   gap so it butts against the stack, and the seam lands on column 9: the
+   nav's key line. */
 .aboutImageMid {
   grid-column: 5 / 9;
   grid-row: 1;
+  margin-right: calc(-1 * var(--col-gap));
   background-color: var(--color-placeholder);
 }
 
@@ -241,8 +237,10 @@
   padding: 0;
 }
 
+/* Full bleed, like the About photographs and Home's: photographs meet the
+   screen edge, text holds the gutter (crit 2026-11-29). */
 .workshopImage {
-  margin: 0 var(--gutter);
+  margin: 0;
   aspect-ratio: 16 / 9;
   background-color: var(--color-placeholder);
 }
@@ -505,18 +503,21 @@
 /* ─── Responsive ──────────────────────────────────── */
 
 @media (max-width: 1055px) {
-  /* About: the prose needs measure before the images need size. */
+  /* About: the nav links move to column 8 at this width (Nav.module.css),
+     so column 8 becomes the key line. The photographs and Exhibitions start
+     on it, and the prose takes everything to its left, which also keeps
+     the measure from getting short. */
   .aboutText {
-    grid-column: 1 / 6;
+    grid-column: 1 / 8;
   }
   .aboutImageMid {
-    grid-column: 6 / 10;
+    grid-column: 8 / 11;
   }
   .aboutImageStack {
-    grid-column: 10 / 13;
+    grid-column: 11 / 13;
   }
   .exhibitions {
-    grid-column: 9 / 13;
+    grid-column: 8 / 13;
   }
 
   /* Taste: reading keeps two columns, artists drop beneath. */
@@ -561,6 +562,7 @@
   .aboutImageMid {
     grid-column: 1;
     grid-row: auto;
+    margin-right: 0;
     aspect-ratio: 3 / 4;
   }
 
