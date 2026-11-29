@@ -12,7 +12,8 @@ const navLinks = [
   { label: 'Objects', href: '/objects' },
   { label: 'Art',     href: '/art'     },
   { label: 'Image',   href: '/image'   },
-  { label: 'Store',   href: '/store'   },
+  // Store is out of the MVP (11/28). The route still exists; add it back
+  // here when the shop is ready.
 ]
 
 

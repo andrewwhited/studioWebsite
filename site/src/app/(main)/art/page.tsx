@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getArtPage, getAllArtworks } from '@/lib/sanity-queries'
 import { urlFor } from '@/lib/sanity'
 import styles from './art.module.css'
+import WorksStrip from './WorksStrip'
 
 export default async function Art() {
   const [page, artworks] = await Promise.all([getArtPage(), getAllArtworks()])
@@ -18,7 +19,7 @@ export default async function Art() {
       </div>
 
       {/* Works strip — bottom half, scrolls horizontally */}
-      <ul className={styles.works}>
+      <WorksStrip className={styles.works}>
         {(artworks ?? []).map((work: any) => (
           <li key={work.slug?.current}>
             <Link href={`/art/${work.slug?.current}`} className={styles.work}>
@@ -43,7 +44,7 @@ export default async function Art() {
             </Link>
           </li>
         ))}
-      </ul>
+      </WorksStrip>
 
     </main>
   )

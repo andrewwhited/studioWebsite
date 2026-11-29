@@ -50,6 +50,18 @@
   object-fit: cover;
 }
 
+/* Phone only: "1 / 2" under the swipe strip, so the second image is
+   discoverable. Hidden on desktop, where the images stack. */
+.counter {
+  display: none;
+  padding: var(--sp-sm) var(--gutter) 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ─── Right — details cols 9–12 ─────────────────────── */
 
 .details {
@@ -183,27 +195,32 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 2px;
-    height: 60svh;
     background-color: transparent;
+    align-items: flex-start;
   }
 
   .images::-webkit-scrollbar {
     display: none;
   }
 
+  /* One whole image per swipe, at full width and its own ratio. A fixed
+     60svh band with object-fit: cover made each wall shot wider than the
+     phone and cut the painting off (crit 2026-11-29). */
   .imageWrap {
-    flex: 0 0 auto;
+    flex: 0 0 100%;
     scroll-snap-align: start;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
-  .image {
+  .image,
+  .imageWrap:first-child .image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .counter {
+    display: block;
   }
 
   .details {

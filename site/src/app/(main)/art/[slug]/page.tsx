@@ -33,7 +33,7 @@ export default async function WorkPage({
       <div className={styles.layout}>
 
         {/* Left — images */}
-        <WorkImageStrip className={styles.images}>
+        <WorkImageStrip className={styles.images} counterClassName={styles.counter}>
           {allImages.map((img: any, i: number) => {
             const dims = img.asset?.metadata?.dimensions
             return (

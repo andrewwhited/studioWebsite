@@ -60,6 +60,14 @@ export default function ImageClient({ title, intro, sets }: Props) {
       (filter === 'all' || s.category === filter)
   )
 
+  // The filter only means something once both categories have sets. Until a
+  // places set is tagged, People and All are the same list and Places is an
+  // empty grid that reads as broken, so the row stays hidden. It appears on
+  // its own when the first places set is published.
+  const showFilters = (['people', 'places'] as Category[]).every((c) =>
+    sets.some((s) => s.category === c && s.coverImage?.asset?.url)
+  )
+
   const currentSet = lightbox ? visible[lightbox.setIndex] : null
   const frames = currentSet?.images ?? []
   const currentFrame = lightbox ? frames[lightbox.imageIndex] : null
@@ -130,19 +138,21 @@ export default function ImageClient({ title, intro, sets }: Props) {
       </header>
 
       {/* Left-aligned to the grid's own left edge, sitting directly above it */}
-      <div className={styles.filters} role="group" aria-label="Filter photo sets">
-        {FILTERS.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            className={`${styles.filter} ${filter === value ? styles.filterActive : ''}`}
-            onClick={() => changeFilter(value)}
-            aria-pressed={filter === value}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {showFilters && (
+        <div className={styles.filters} role="group" aria-label="Filter photo sets">
+          {FILTERS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              className={`${styles.filter} ${filter === value ? styles.filterActive : ''}`}
+              onClick={() => changeFilter(value)}
+              aria-pressed={filter === value}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* One cover per set. Covers are normalised to 6:7 and cropped to the
           hotspot; the frames themselves are never cropped, only the tile. */}
