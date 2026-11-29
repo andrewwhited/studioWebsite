@@ -28,6 +28,7 @@ A crit answers one question per page: **is this ready to ship, and if not, what 
 - **No baseline-grid overlay or snapping.** Tried and dropped.
 - **Copy is voice-reviewed and locked** (Home, Image intro). Critique layout, not wording. Copy questions go to the Voice Guide in Notion ("Register — Site copy (studio)"). The site never claims "a single practice" across mediums.
 - **Studio structure** (from `briefs/Structure/site_ia.md`, 7/26): one About block, no services section, workshop photo, reading list, Spotify column. Critique how it's laid out, not whether those parts exist.
+- **Art's straight-on photos sit on pure white (#FFFFFF), on purpose** (11/29): the archival look. The white rectangle against the cream page is intended. Don't propose transparent backgrounds or blending.
 - **Home's type is understated on purpose** (11/29): a small statement in a large field "feels designed and not AI slop default." Don't propose scaling the Home headline up, at any width.
 - **Content lives in Sanity only.** Never propose hardcoded fallback copy.
 - **UX site only:** all text at medium weight (500), light 300 for display only; essays render on a light surface inside the dark site.
@@ -37,7 +38,7 @@ A crit answers one question per page: **is this ready to ship, and if not, what 
 1. **Targets.** Map the arguments to paths: `home=/ studio=/studio art=/art image=/image objects=/objects`. `ux` means `home=/ ` plus the case-study and essay slugs listed on the UX home page, served at `http://ux.localhost:3000`. No argument: ask which pages.
 2. **Server.** The dev server must be running from `site/` (`npm run dev`, via preview_start if available). Main site: `http://localhost:3000`. Check the page returns 200 before screenshotting.
 3. **Screenshots.** Run
-   `node .claude/skills/crit/screenshot.mjs critique/<YYYY-MM-DD>/shots <baseUrl> home=/ studio=/studio ...`
+   `node .claude/skills/crit/screenshot.mjs critique/<YYYY-MM-DD>-<pages>/shots <baseUrl> home=/ studio=/studio ...`
    It writes a first-screen and a full-page PNG at 1440 and 390 wide for each page.
 4. **First read, before any code.** Open every screenshot. For each page write two sentences: what the page does well, and the one thing most wrong with it. Then look at all the pages together and answer: **what rule do these pages share, and where does each page break it?** Candidates: the grid columns text and images start on, the type sizes in use, how an image meets text, the vertical interval between sections. This cross-page answer leads the report.
 5. **Locate.** For each finding, open the page's `.tsx` and `.module.css` and `site/src/styles/globals.css` to get the selector and current values. Measure from the screenshot where code is ambiguous.
@@ -47,7 +48,7 @@ A crit answers one question per page: **is this ready to ship, and if not, what 
 
 ## Report
 
-Write `critique/<YYYY-MM-DD>/index.html`: a single self-contained page (inline CSS, the site's own tokens are a good start: `#F6F6F2` background, `#111110` text, system grotesk). Screenshots are linked from `shots/`. Structure:
+Write `critique/<YYYY-MM-DD>-<pages>/index.html` (e.g. `2026-11-29-art-image`), with screenshots in `shots/` beside it: a single self-contained page (inline CSS, the site's own tokens are a good start: `#F6F6F2` background, `#111110` text, system grotesk). Screenshots are linked from `shots/`. Structure:
 
 1. **The shared rule.** One paragraph: the rule these pages share, or should, and where each breaks it.
 2. **Per page:**

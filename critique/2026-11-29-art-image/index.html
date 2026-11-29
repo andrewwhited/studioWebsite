@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crit — Art and Image — 2026-11-29</title>
+<style>
+  :root { --bg:#F6F6F2; --text:#111110; --muted:#6B6B67; --rule:#DEDED8; --gutter:48px; --gap:24px; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:500 15px/24px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; padding:var(--gutter); }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--gap); }
+  header { padding-bottom:64px; }
+  header h1 { grid-column:1/9; font-size:34px; line-height:40px; font-weight:500; }
+  header p { grid-column:9/13; color:var(--muted); align-self:end; }
+  section { border-top:1px solid var(--rule); padding:32px 0 80px; }
+  .label { grid-column:1/4; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .body { grid-column:4/13; max-width:72ch; }
+  .body > * + * { margin-top:16px; }
+  h2 { font-size:24px; line-height:32px; font-weight:500; }
+  h3 { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:500; margin-top:40px !important; }
+  .verdict { display:inline-block; border:1px solid var(--text); padding:2px 10px; font-size:13px; }
+  .shots { grid-column:4/13; display:grid; grid-template-columns:3fr 1fr; gap:var(--gap); margin:24px 0 8px; align-items:start; }
+  .shots img { width:100%; display:block; border:1px solid var(--rule); }
+  .shots a { color:var(--muted); font-size:12px; }
+  .fix { border-top:1px solid var(--rule); padding-top:16px; }
+  .fix dl { display:grid; grid-template-columns:72px 1fr; gap:6px 16px; margin-top:8px; }
+  .fix dt { color:var(--muted); font-size:13px; }
+  code { font:13px/20px ui-monospace, Menlo, monospace; background:#ECECE6; padding:1px 4px; }
+  ul { padding-left:18px; } li + li { margin-top:6px; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="grid">
+  <h1>Crit: Art and Image</h1>
+  <p>2026-11-29 · local dev at 1440 and 390 · after the Studio and Home fixes, with Store out of the nav and the Places filter hidden. Previous crit: <a href="../2026-11-29/index.html">Studio and Home</a>.</p>
+</header>
+
+<section class="grid">
+  <div class="label">The shared rule</div>
+  <div class="body">
+    <h2>The page header rule now holds across all four pages. Art's problems are in how the work is shown, not in the grid.</h2>
+    <p>Home, Art and Image all put their title and intro on column 9, the nav's line. Studio does too since this morning's fix. That's the site's strongest piece of consistency, and it reads as one system now.</p>
+    <p>Where the pages differ is in how photographs meet the edge. The Art detail images bleed left, the Art strip bleeds right, and the Image grid holds the gutter. The Image grid is your finished design, so this is noted, not a fix.</p>
+    <p>The real issues are all on Art, and they're all about the artwork reaching the viewer intact: cropped on phones, sitting in a white box on the cream page, and hidden past the edge of a strip with no visible scroll.</p>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">Art</div>
+  <div class="body">
+    <p><span class="verdict">Ship with fixes</span></p>
+    <h2>On a phone the detail page crops the painting. That's the one thing to fix before anyone shares a link to a work.</h2>
+    <p class="muted">Does well: the intro is the clearest statement of the practice on the site. Showing every work on the same wall gives an honest sense of relative scale (Encounter 2 is small, and it reads small). The detail page's spec table (year, materials, dimensions, availability) is calm and complete.</p>
+  </div>
+  <div class="shots">
+    <div><img src="shots/art-1440-fold.png" alt="Art landing at 1440"><a href="shots/art-detail-1440-full.png">detail page, 1440</a></div>
+    <div><img src="shots/art-detail-390-fold.png" alt="Art detail at 390, painting cropped"><a href="shots/art-390-full.png">landing, 390</a></div>
+  </div>
+  <div class="body">
+    <h3>Fix now</h3>
+    <div class="fix">
+      <b>1 · Phones: show the whole work, not a crop</b>
+      <dl>
+        <dt>Before</dt><dd><code>work.module.css → @media (max-width: 768px) .images { height: 60svh }</code> with <code>.image { object-fit: cover }</code>. A 1.17:1 photo at 60svh tall is about 590px wide on a 390px phone, so the first frame shows the left two-thirds of the wall. On Encounter 1, the right arm of the painting is cut off.</dd>
+        <dt>After</dt><dd><code>.images { height: auto }</code>, <code>.imageWrap { flex: 0 0 100% }</code>, <code>.image { height: auto; object-fit: contain }</code>. Each swipe shows one complete image at full width. Snap scrolling stays.</dd>
+        <dt>Why</dt><dd>Section tone for Art: "Each work should have enough space to feel like an artwork." Art is also "the canonical presentation layer for artworks." A cropped painting is the one thing the page can't do.</dd>
+      </dl>
+    </div>
+    <div class="fix">
+      <b>2 · The flat photos sit in a white box on the cream page</b>
+      <dl>
+        <dt>Before</dt><dd>The second image on each work (the straight-on shot) has an opaque white background (#FFFFFF), so on desktop it shows as a white rectangle against the #F6F6F2 page.</dd>
+        <dt>After</dt><dd>Either re-export those shots on a transparent or #F6F6F2 background (a content fix, your call), or add <code>work.module.css → .image { mix-blend-mode: multiply }</code> so white takes on the page color. Multiply also darkens every image by about 3.5%. That's invisible on the wall shots, but it is a shift in how the paint color reads.</dd>
+        <dt>Why</dt><dd>Principle 8, Systems over novelty, and Image Principles: "Cropping, sequencing, and spacing should feel intentional." The white box looks like an unfinished asset. I'd re-export, since color accuracy matters on works that are for sale.</dd>
+      </dl>
+    </div>
+    <div class="fix">
+      <b>3 · The strip hides works past the edge, with no way to scroll on a mouse</b>
+      <dl>
+        <dt>Before</dt><dd><code>art.module.css → .works { overflow-x: auto; scrollbar-width: none }</code> inside a page fixed at one screen height. At 1440, four works show and the fourth is cut off at the edge. The other two are reachable only by trackpad side-swipe or shift+scroll. A mouse wheel does nothing.</dd>
+        <dt>After</dt><dd>On the strip, turn vertical wheel movement into horizontal scroll: a small client listener, <code>scrollLeft += deltaY</code> when <code>|deltaY| &gt; |deltaX|</code>. The page has no vertical scroll to compete with. The cut-off fourth card already signals "more", so this just makes the gesture work.</dd>
+        <dt>Why</dt><dd>Interaction Principles: "Users should always understand where they are and how to move through the site." Right now a third of the work is invisible to anyone on a mouse.</dd>
+      </dl>
+    </div>
+
+    <h3>Post-launch</h3>
+    <ul>
+      <li>Ring 1 and Ring Progression show on the landing but are marked private in Sanity. Their status needs settling either way (it's already a task).</li>
+      <li>The phone detail page's "Inquire about this work" is the only boxed button on the site. Check it against the text-link style everywhere else.</li>
+    </ul>
+
+    <h3>Design conversations</h3>
+    <ul>
+      <li><b>The shared wall.</b> Every work sits on the same rendered gallery wall and floor. It's honest about scale, but six identical rooms in a row can read as mockups. Real install photos, or tighter crops on the landing previews only (the detail page keeps the wall), would move it toward the work. It's content, not code.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">Image</div>
+  <div class="body">
+    <p><span class="verdict">Ship</span></p>
+    <h2>Ready. The grid is the strongest image presentation on the site, and the photographs carry it.</h2>
+    <p class="muted">Does well: 20 covers in a full five-row grid, nothing left over in the last row. With the filter hidden, the intro runs straight into the work. The lightbox shows every frame at its native ratio.</p>
+  </div>
+  <div class="shots">
+    <div><img src="shots/image-1440-fold.png" alt="Image at 1440"><a href="shots/image-1440-full.png">full page, 1440</a></div>
+    <div><img src="shots/image-390-fold.png" alt="Image at 390"><a href="shots/image-390-full.png">full page, 390</a></div>
+  </div>
+  <div class="body">
+    <h3>Fix now</h3>
+    <p class="muted">None.</p>
+
+    <h3>Post-launch</h3>
+    <ul>
+      <li>Sort order (open since July). Right now it's by year, then upload time. Without drag-to-reorder in Sanity, the first row is whatever you uploaded first.</li>
+      <li>4 of 20 covers have no hotspot. Fine at 6:7 today, but they'll matter on any non-6:7 frame.</li>
+    </ul>
+
+    <h3>Design conversations</h3>
+    <ul>
+      <li><b>No contact path.</b> The filter exists so someone booking you can see only people. Once it's live, that visitor has nowhere to go from this page. One line under the intro (for example, the studio email) would close the loop. It's copy, so it goes through the Voice Guide.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">References</div>
+  <div class="body">
+    <ul>
+      <li><b>Judd Foundation</b>: works documented in place, in real rooms. It's the alternative to a rendered wall, when install photos exist.</li>
+      <li><b>Jasper Morrison</b>: the object on a plain ground, nothing else in the frame. It's the case for tighter landing crops.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
