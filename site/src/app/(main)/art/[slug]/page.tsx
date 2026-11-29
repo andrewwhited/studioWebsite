@@ -43,7 +43,10 @@ export default async function WorkPage({
                   alt={work.title}
                   width={dims?.width ?? 1200}
                   height={dims?.height ?? 1600}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  // The strip spans columns 1–7 plus the left bleed, about
+                  // 57vw. At 50vw the browser picked a file too small for
+                  // the slot on retina screens, and the work read as blurry.
+                  sizes="(max-width: 768px) 100vw, 60vw"
                   className={styles.image}
                 />
               </div>

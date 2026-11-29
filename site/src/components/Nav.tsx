@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Nav.module.css'
 import LogoSolid from './icons/LogoSolid'
+import { isOverDark } from '@/lib/nav-tone'
 
 const navLinks = [
   { label: 'Studio',  href: '/studio'  },
@@ -14,19 +15,17 @@ const navLinks = [
   { label: 'Store',   href: '/store'   },
 ]
 
-// Both heroes are 100svh, so the nav sits over dark imagery only while its
-// own 56px band is still inside the first viewport.
-const NAV_H = 56
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const [overHero, setOverHero] = useState(true)
+  // Light text per part of the nav, decided by what sits under that part.
+  const [logoLight, setLogoLight] = useState(false)
+  const [linksLight, setLinksLight] = useState(false)
+  const [menuLight, setMenuLight] = useState(false)
+  const logoRef = useRef<HTMLAnchorElement>(null)
+  const linksRef = useRef<HTMLElement>(null)
+  const menuRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
-  // Home: image in col-1 (dark) → wordmark goes light
-  const isHome = pathname === '/'
-  // Studio: image in cols 5-12 (dark) → links in col-3 go light
-  const isStudio = pathname === '/studio'
-  const hasHero = isHome || isStudio
 
   // Prevent body scroll when overlay is open
   useEffect(() => {
@@ -45,47 +44,54 @@ export default function Nav() {
   // Close overlay when route changes
   useEffect(() => { setOpen(false) }, [pathname])
 
-  // The light treatment is only correct while the nav is actually over the
-  // hero image. Past it the page is cream, and light-on-cream is invisible —
-  // which read as the nav disappearing on scroll. Driven by position rather
-  // than by route, so it cannot be broken by swapping a photograph.
+  // Each part of the nav (logo, links, menu button) is dark over a light
+  // background and light over a dark photo, one verdict per photo
+  // (lib/nav-tone.ts). Re-checked on scroll and resize, on every
+  // page and breakpoint, with nothing for pages to mark up.
   useEffect(() => {
-    if (!hasHero) {
-      setOverHero(false)
-      return
+    let frame = 0
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const ignore = [logoRef.current?.closest('header'), document.querySelector('[role="dialog"]')]
+          .filter((e): e is Element => !!e)
+        setLogoLight(prev => isOverDark(logoRef.current, prev, ignore, update))
+        setLinksLight(prev => isOverDark(linksRef.current, prev, ignore, update))
+        setMenuLight(prev => isOverDark(menuRef.current, prev, ignore, update))
+      })
     }
-    const onScroll = () => {
-      setOverHero(window.scrollY <= window.innerHeight - NAV_H)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    onScroll()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    // Once more after the new page has laid out.
+    const settle = setTimeout(update, 300)
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+      clearTimeout(settle)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
     }
-  }, [hasHero, pathname])
-
-  const light = overHero && !open
+  }, [pathname])
 
   const navClass = [
     styles.nav,
-    isHome   && light ? styles.navLight       : '',
-    isStudio && light ? styles.navLinksLight  : '',
-    open              ? styles.navOpen        : '',
+    logoLight  && !open ? styles.logoLight  : '',
+    linksLight && !open ? styles.linksLight : '',
+    menuLight  && !open ? styles.menuLight  : '',
+    open                ? styles.navOpen    : '',
   ].filter(Boolean).join(' ')
 
   return (
     <>
       <header className={navClass}>
         <div className={styles.inner}>
-          <Link href="/" className={styles.wordmark} aria-label="Andrew Whited">
+          <Link href="/" ref={logoRef} className={styles.wordmark} aria-label="Andrew Whited">
             <LogoSolid className={styles.navLogo} />
           </Link>
 
           <div className={styles.navContent}>
             {/* Desktop */}
-            <nav className={styles.links}>
+            <nav ref={linksRef} className={styles.links}>
               {navLinks.map(({ label, href }) => (
                 <Link key={href} href={href}>{label}</Link>
               ))}
@@ -94,6 +100,7 @@ export default function Nav() {
             {/* Mobile */}
             <button
               type="button"
+              ref={menuRef}
               className={styles.menuBtn}
               onClick={() => setOpen(v => !v)}
               aria-label={open ? 'Close navigation' : 'Open navigation'}
