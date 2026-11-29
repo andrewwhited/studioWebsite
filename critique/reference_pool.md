@@ -2,6 +2,8 @@
 
 A shared pool of market and inspiration references for both the main site and UX site critiques. Each entry is tagged by what it exemplifies. When conducting a critique, select 4–5 references most relevant to the lowest-scoring or most active categories that session.
 
+Broader visual context: [Pinterest board](https://pin.it/5EQO5WGJ8). Atmosphere and peripheral references, not literal direction; the written principles win over it.
+
 ---
 
 ## How to Select References

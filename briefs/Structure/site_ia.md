@@ -1,7 +1,8 @@
 # Andrew Whited — Website Information Architecture
 
-> **MVP scope, 2026-07-26.** This document was written for a full commercial studio site and ran well past MVP. Where a section below conflicts with the decisions in this box, **the box wins.**
+> **MVP scope, 2026-07-26, amended 2026-11-29.** This document was written for a full commercial studio site and ran well past MVP. Where a section below conflicts with the decisions in this box, **the box wins.**
 >
+> - **MVP pages: Home, Studio, Art, Image, and a minimal Objects.** Store is out of the MVP and out of the nav. The plan and sequencing live in the Notion Main Website project, not in this repo.
 > - **Studio page collapses.** Hero and Bio merge into one About block (ethos → practice → outputs → commercial). The Services section is **cut** — capability is named inside About instead, with no CTA. *Visit by appointment* is **cut** as premature. Required reading and What's playing stay. Add an Exhibitions and press section, and photos of Andrew and of the workshop.
 > - **Commissions are not a focus.** Keep them out of the IA at MVP rather than building the section described below.
 > - **Objects is broader than "collections."** It holds collection work *and* standalone self-directed builds (the boat). Not everything under Objects points at a Store listing.
@@ -16,7 +17,7 @@
 - Objects
 - Art
 - Image
-- Store
+- Store *(out of the nav for MVP)*
 
 ## Home
 **Purpose**

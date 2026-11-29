@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crit — Studio and Home — 2026-11-29</title>
+<style>
+  :root { --bg:#F6F6F2; --text:#111110; --muted:#6B6B67; --rule:#DEDED8; --gutter:48px; --gap:24px; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:500 15px/24px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; padding:var(--gutter); }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--gap); }
+  header { padding-bottom:64px; }
+  header h1 { grid-column:1/9; font-size:34px; line-height:40px; font-weight:500; }
+  header p { grid-column:9/13; color:var(--muted); align-self:end; }
+  section { border-top:1px solid var(--rule); padding:32px 0 80px; }
+  .label { grid-column:1/4; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .body { grid-column:4/13; max-width:72ch; }
+  .body > * + * { margin-top:16px; }
+  h2 { font-size:24px; line-height:32px; font-weight:500; }
+  h3 { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:500; margin-top:40px !important; }
+  .verdict { display:inline-block; border:1px solid var(--text); padding:2px 10px; font-size:13px; }
+  .shots { grid-column:4/13; display:grid; grid-template-columns:3fr 1fr; gap:var(--gap); margin:24px 0 8px; align-items:start; }
+  .shots img { width:100%; display:block; border:1px solid var(--rule); }
+  .shots a { color:var(--muted); font-size:12px; }
+  .fix { border-top:1px solid var(--rule); padding-top:16px; }
+  .fix dl { display:grid; grid-template-columns:72px 1fr; gap:6px 16px; margin-top:8px; }
+  .fix dt { color:var(--muted); font-size:13px; }
+  code { font:13px/20px ui-monospace, Menlo, monospace; background:#ECECE6; padding:1px 4px; }
+  ul { padding-left:18px; } li + li { margin-top:6px; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="grid">
+  <h1>Crit: Studio and Home</h1>
+  <p>2026-11-29 · local dev at 1440 and 390 · first crit from screenshots. The March and April reports in <code>critique/index.html</code> were graded from source alone.</p>
+</header>
+
+<section class="grid">
+  <div class="label">The shared rule</div>
+  <div class="body">
+    <h2>The pages share a grid. Studio drifts off it in small ways, in three places, and that drift is what reads as piecemeal.</h2>
+    <p>The rule is the 12-column page grid with three key lines: column 1, column 5 (504px at 1440) and column 9 (960px, where the nav starts). <b>Home obeys it exactly:</b> the photo fills columns 1–4 and bleeds left, 5–8 are empty, and the text starts on the nav line.</p>
+    <p><b>Studio breaks it three ways, each a different rule in a different section:</b></p>
+    <ul>
+      <li><b>Column lines.</b> The About block sets <code>gap: 0</code>, so its columns aren't the site's columns. The photo seams fall at 496 and 944. The nav sits 16px inside the third photo instead of on its edge.</li>
+      <li><b>Image edges.</b> The hero photos bleed off the top and right. The workshop photo is inset by the gutter on both sides. Home's photo bleeds. So there's no single rule for where a photograph meets the edge of the screen.</li>
+      <li><b>Type scale.</b> The top half sets prose at 20px. The bottom half (reading list, exhibitions, Spotify) drops to 12–14px muted text, so it reads like a second page stuck under the first.</li>
+    </ul>
+    <p>None of these is big on its own. Together they make the page look assembled section by section, which is how it was built. Fixing the first two is CSS only. The third is a design conversation.</p>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">Studio</div>
+  <div class="body">
+    <p><span class="verdict">Ship with fixes</span></p>
+    <h2>The first screen is three portraits under three different lighting setups, and the grid underneath them is 8–16px off the rest of the site.</h2>
+    <p class="muted">Does well: the prose is the best writing on the site and is set at a reading size with a good measure. The reading list's cursor-tracking covers and the footer both sit on real column lines.</p>
+  </div>
+  <div class="shots">
+    <div><img src="shots/studio-1440-fold.png" alt="Studio, first screen at 1440"><a href="shots/studio-1440-full.png">full page, 1440</a></div>
+    <div><img src="shots/studio-390-fold.png" alt="Studio, first screen at 390"><a href="shots/studio-390-full.png">full page, 390</a></div>
+  </div>
+  <div class="body">
+    <h3>Fix now</h3>
+    <div class="fix">
+      <b>1 · Put the About block back on the page grid</b>
+      <dl>
+        <dt>Before</dt><dd><code>studio.module.css → .about { gap: 0 }</code>. The columns are 1/12 of the width with no gaps, so the photo seams land at 496 and 944. <code>.aboutText</code> makes up the difference with <code>padding-right: --sp-xxxl</code>.</dd>
+        <dt>After</dt><dd><code>.about { gap: 0 var(--col-gap) }</code>, the same as Home's <code>.hero</code>. Wrap both photo fields in one element spanning <code>5 / 13</code> with its own two-track grid at <code>gap: 0</code>, so they still butt together and the seam lands on column 9 (960, the nav line). Drop <code>padding-right</code> on <code>.aboutText</code>: columns 1–4 with real gaps give a 432px measure, up from 408px now.</dd>
+        <dt>Why</dt><dd>Principles, Layout and Grid: "Layout decisions should come from a system, not visual improvisation." Home already uses these exact lines, so Studio will read as the same site. The code comment says a column-aligned edge cost about 70px of measure. With the gaps restored it gains 24px.</dd>
+      </dl>
+    </div>
+    <div class="fix">
+      <b>2 · One rule for where a photograph meets the edge</b>
+      <dl>
+        <dt>Before</dt><dd><code>studio.module.css → .workshopImage { margin: 0 var(--gutter) }</code>: inset on both sides. The hero photos and Home's photo bleed to the edge of the screen.</dd>
+        <dt>After</dt><dd><code>.workshopImage { margin: 0 }</code>: full bleed. The rule becomes: photographs meet the screen edge, text holds the gutter. Both pages follow it.</dd>
+        <dt>Why</dt><dd>Principle 8, Systems over novelty: "consistent logic … rather than full of one-off gestures." This is the second of the three drifts. It also gives the workshop the most room on the page, and it's the one photo that shows the practice.</dd>
+      </dl>
+    </div>
+    <div class="fix">
+      <b>3 · Lead with the practice, not three portraits</b>
+      <dl>
+        <dt>Before</dt><dd>The hero holds three portraits: an editorial shot against the plywood cabinet, a night flash shot, and a red-gel studio shot. With Home's portrait, that's four photos of you in four styles before any work appears. The workshop is on the third screen.</dd>
+        <dt>After</dt><dd>Keep one portrait in columns 5–8. The plywood one is the only frame with something made in it. Fill the 9–12 stack with two photos of work or the shop interior from what you already have. This is a Sanity image swap, no code, and no shoot needed for launch.</dd>
+        <dt>Why</dt><dd>Principles, Overall Feeling: "Warmth should come from the work itself: images, materials, subjects." Section tone for Studio: "introduces Andrew, the practice, the workshop." You already said you don't love these photos. This fixes that without a shoot blocking launch.</dd>
+      </dl>
+    </div>
+
+    <h3>Post-launch</h3>
+    <ul>
+      <li>"Andrew Whited" is a lone line at 46svh, the same size as the prose. The logo already names you, so the line reads as a stray rather than a title.</li>
+      <li>Mobile: the name sits right under the logo with no space between them. Check it in the mobile pass.</li>
+      <li>Spotify returns 401 locally, so the column shows "Unavailable" in a dashed box. Check the Vercel preview build logs before launch. If it ever fails live, the dashed box looks like a wireframe placeholder.</li>
+      <li>The reading list is the longest section on mobile (about 1,300px for 12 entries at three lines each).</li>
+    </ul>
+
+    <h3>Design conversations</h3>
+    <ul>
+      <li><b>Type scale on the lower half.</b> Should the reading list and exhibitions move up to 14–16px in text color, so the page holds one register top to bottom? Or is the drop to small muted text the point, record versus voice? Either works. Right now the drop reads accidental, not chosen.</li>
+      <li><b>Does Studio need a portrait at all</b> once the hero shows the practice? Creative Director raised this on 11/28 and it wasn't decided.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">Home</div>
+  <div class="body">
+    <p><span class="verdict">Ship</span></p>
+    <h2>Structurally the strongest page on the site. Its one weakness is that the statement is set quieter than the photograph beside it.</h2>
+    <p class="muted">Does well: one photograph, one statement, every edge on a key line (photo columns 1–4 bleeding left, empty 5–8 used deliberately, text on the nav line). It's the clearest example of the principles on the site. Mobile holds up: photo, then text, nothing extra.</p>
+  </div>
+  <div class="shots">
+    <div><img src="shots/home-1440-fold.png" alt="Home at 1440"></div>
+    <div><img src="shots/home-390-fold.png" alt="Home at 390"></div>
+  </div>
+  <div class="body">
+    <h3>Fix now</h3>
+    <div class="fix">
+      <b>1 · Muted text fails contrast by a hair</b>
+      <dl>
+        <dt>Before</dt><dd><code>globals.css → --color-muted: #72726E</code> on <code>#F6F6F2</code> is 4.46:1, just under WCAG AA's 4.5:1 for body text. On Home it's the descriptor sentence. Across the site it covers labels, reading-list notes and footer headings.</dd>
+        <dt>After</dt><dd><code>--color-muted: #6B6B67</code>, 4.9:1. The same warm grey, one notch darker. It's hard to tell apart side by side.</dd>
+        <dt>Why</dt><dd>Already on the Accessibility pass task. It's a one-token change that fixes it everywhere, so it costs less to do now than to track.</dd>
+      </dl>
+    </div>
+
+    <h3>Post-launch</h3>
+    <ul>
+      <li>Store comes out of the nav for launch (already a task). Check that the nav's right edge still feels anchored with four items.</li>
+    </ul>
+
+    <h3>Design conversations</h3>
+    <ul>
+      <li><b>Headline scale.</b> The statement is <code>--text-2xl</code> (24px), alone in a 900px-tall field beside a full-height photograph. You've said the type system feels too quiet. Try <code>--text-3xl</code> (29px) in the same four columns: still three lines, and the type holds its own against the image. Principle 5: "Type should do a significant amount of the design work."</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="label">References</div>
+  <div class="body">
+    <ul>
+      <li><b>Jasper Morrison</b>: objects first, the person barely present. It's the model for a Studio hero that shows the practice before the portrait.</li>
+      <li><b>Medium-Small</b>: type at display scale works as an image. It's the case for letting Home's statement carry more weight.</li>
+      <li><b>Judd Foundation</b>: "the record speaks." It's how the exhibitions list can stay small and plain on purpose, if the lower-half type drop is kept as a decision.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
