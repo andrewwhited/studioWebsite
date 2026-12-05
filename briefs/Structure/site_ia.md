@@ -5,7 +5,7 @@
 > - **MVP pages: Home, Studio, Art, Image, and a minimal Objects.** Store is out of the MVP and out of the nav. The plan and sequencing live in the Notion Main Website project, not in this repo.
 > - **Studio page collapses.** Hero and Bio merge into one About block (ethos → practice → outputs → commercial). The Services section is **cut** — capability is named inside About instead, with no CTA. *Visit by appointment* is **cut** as premature. Required reading and What's playing stay. Add an Exhibitions and press section, and photos of Andrew and of the workshop.
 > - **Commissions are not a focus.** Keep them out of the IA at MVP rather than building the section described below.
-> - **Objects is broader than "collections."** It holds collection work *and* standalone self-directed builds (the boat). Not everything under Objects points at a Store listing.
+> - **Objects at MVP is a flat list of finished pieces** (decided 2026-12-05). Each piece has its own page, like an Art work. No collections, no Store links, no availability or inquiry. Collections and standalone builds such as the boat can come later.
 > - **No unity claim.** The site must not assert "a single, ongoing practice" or "one extended practice." The practices are genuinely separate and share one standard, not one medium. See the Voice Guide, Register — Site copy (studio).
 > - **Content lives in Sanity only.** Not in JSX fallbacks (removed 2026-07-25), not in `src/data/*.ts` (scaffolding, to be replaced), not in Notion.
 > - **The studio site is not public.** The apex 301-redirects to ux.andrewwhited.com. Phase 2 removes the redirect.
@@ -63,27 +63,41 @@
 ---
 
 ## Objects
+*Revised 2026-12-05 to MVP scope.*
+
 **Purpose**
-- Act as the editorial discovery layer for object-based work.
-- Help visitors understand collections, context, references, locations, and the broader world around the work.
-- Guide visitors toward individual store listings for purchasable objects.
+- Show a handful of finished object pieces, each given room the way Art gives a work room.
 
 ### Objects Landing Page
 **Content**
 - Title
-- Intro text
-- List of entries
+- A short blurb about the practice
+- The pieces (2 to 5 at launch)
 
-### Entry Types Under Objects
-- Collection pages
-- Core page
-- Commissions page
+**Layout note**
+- Open. It has to sit on the page grid and hold a handful of pieces plus the blurb. Options get mocked locally once pieces are photographed.
 
-### Object Model Note
-- There are no separate individual object pages under Objects.
-- The detailed endpoint for purchasable objects is the Store listing page.
-- Objects, Collections, and Core exist to help people discover and understand the work before reaching the Store.
-- Commissions are different: they show examples broadly and do not need deep detail pages or store endpoints.
+### Piece
+**Attributes**
+- Title
+- Photos (a straight-on, details, one in use or in a space)
+- Year
+- Materials
+- Dimensions
+- Optional short description
+
+**Actions**
+- View the piece and browse its photos
+- Return to the Objects landing page
+
+**Not at MVP**
+- Price, availability, inquiry, Store links. Store is out of the MVP.
+
+**Relationships**
+- Lives under Objects. No collection membership at MVP.
+
+### Later, not MVP
+> Collections and Core below were the pre-MVP plan. Keep them for when there is a body of work to group. Do not build them for launch.
 
 ### Collection
 **Description**
@@ -320,10 +334,8 @@
 ## Canonical Content Split
 
 ### Objects
-- Editorial discovery layer
-- Collections / Core / Commissions
-- Object previews and context
-- Endpoint for purchasable objects is Store
+- At MVP: finished pieces, each with its own page; no commerce
+- Later: editorial discovery layer with collections; purchasable objects end at Store
 
 ### Store
 - Canonical detail + commerce layer for objects/products
