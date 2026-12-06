@@ -176,23 +176,19 @@ export default async function Studio() {
       </section>
 
       {/* ── Contact ──────────────────────────────────────
-          Four columns on one rhythm: a verb, then the way
-          to do it.
+          Three groups on one rhythm: a verb, then the ways
+          to do it. Email and socials share one heading.
       ─────────────────────────────────────────────────── */}
       <section className={styles.contact}>
 
-        {contactEmail && (
+        {(contactEmail || instagramUrl || tiktokUrl) && (
           <div className={styles.contactCol}>
             <h2 className={styles.label}>Contact me</h2>
-            <a href={`mailto:${contactEmail}`} className={styles.contactLink}>
-              {contactEmail}
-            </a>
-          </div>
-        )}
-
-        {(instagramUrl || tiktokUrl) && (
-          <div className={styles.contactCol}>
-            <h2 className={styles.label}>Follow me</h2>
+            {contactEmail && (
+              <a href={`mailto:${contactEmail}`} className={styles.contactLink}>
+                {contactEmail}
+              </a>
+            )}
             {instagramUrl && (
               <a
                 href={instagramUrl}
